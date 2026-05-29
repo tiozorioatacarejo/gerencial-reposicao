@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Repositor Pro | Atacarejo</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <section class="access-screen" id="accessScreen">
+      <div class="access-panel">
+        <img src="./assets/logo-antonio-ozorio.png" alt="Atacarejo Antônio de Ozório" />
+        <div id="choicePanel">
+          <span>Sistema de Avaliação de Repositores</span>
+          <h1>Escolha o acesso</h1>
+          <p>O encarregado registra a observação da loja. O administrador acompanha cadastros, metas e resultados.</p>
+          <div class="access-actions">
+            <button class="primary" type="button" data-access="encarregado">Entrar como encarregado</button>
+            <button type="button" id="showAdminPassword">Entrar como administrador</button>
+          </div>
+        </div>
+        <div id="passwordPanel" hidden>
+          <span>Acesso administrativo</span>
+          <h1>Senha do administrador</h1>
+          <p>Informe a senha para abrir dashboard, cadastros, metas e resultados.</p>
+          <label class="admin-password">
+            Senha
+            <input id="adminPassword" type="password" placeholder="Digite a senha" />
+            <small id="adminPasswordError" hidden>Senha incorreta.</small>
+          </label>
+          <div class="access-actions">
+            <button type="button" id="backToAccess">Voltar</button>
+            <button class="primary" type="button" data-access="admin">Entrar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img class="brand-logo" src="./assets/logo-antonio-ozorio.png" alt="Atacarejo Antônio de Ozório" />
+          <div>
+            <strong>Avaliação de Repositores</strong>
+            <small>Atacarejo Antônio de Ozório</small>
+          </div>
+        </div>
+
+        <nav aria-label="Módulos">
+          <button class="active admin-only" data-tab="dashboard">▦ <span>Dashboard</span></button>
+          <button class="admin-only" data-tab="cadastro">+ <span>Cadastro</span></button>
+          <button data-tab="avaliacao">✓ <span>Avaliação</span></button>
+          <button class="admin-only" data-tab="metas">! <span>Metas</span></button>
+          <button class="admin-only" data-tab="relatorios">⇩ <span>Resultados</span></button>
+        </nav>
+
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p>Painel operacional</p>
+            <h1>Acompanhamento de repositores</h1>
+          </div>
+          <div class="profile-chip">
+            <span id="accessLabel">Acesso</span>
+            <strong id="accessName">Administrador</strong>
+            <button id="changeAccess" type="button">Trocar</button>
+          </div>
+        </header>
+
+        <section class="toolbar admin-only">
+          <label>De <input type="date" value="2026-05-01" /></label>
+          <label>Até <input type="date" value="2026-05-29" /></label>
+          <label>
+            Setor
+            <select>
+              <option>Todos</option>
+              <option>Hortifruti</option>
+              <option>Bebidas</option>
+              <option>Frios</option>
+              <option>Mercearia Seca</option>
+            </select>
+          </label>
+          <label>
+            Repositor
+            <select>
+              <option>Todos</option>
+              <option>Ana Souza</option>
+              <option>Bruno Almeida</option>
+              <option>Carla Nunes</option>
+              <option>Diego Ramos</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="tab-page active" id="dashboard">
+          <div class="metric-grid">
+            <article class="metric"><span>Média geral</span><strong>8,42</strong><small>14 avaliações no mês</small></article>
+            <article class="metric"><span>Abaixo da meta</span><strong>3</strong><small>Plano de ação pendente</small></article>
+            <article class="metric"><span>Melhor nota</span><strong>9,35</strong><small>Diego Ramos</small></article>
+            <article class="metric"><span>Setores avaliados</span><strong>8</strong><small>No período filtrado</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-title"><h2>Ranking dos repositores</h2></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>#</th><th>Repositor</th><th>Setor</th><th>Média</th><th>Status</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>1</td><td>Diego Ramos</td><td>Mercearia Seca</td><td>9,35</td><td>Na meta</td></tr>
+                    <tr><td>2</td><td>Bruno Almeida</td><td>Bebidas</td><td>8,65</td><td>Na meta</td></tr>
+                    <tr><td>3</td><td>Ana Souza</td><td>Hortifruti</td><td>8,45</td><td>Plano pendente</td></tr>
+                    <tr class="danger-row"><td>4</td><td>Carla Nunes</td><td>Frios</td><td>7,20</td><td>Plano pendente</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-title"><h2>Média por setor</h2></div>
+              <div class="bar-list">
+                <div class="bar-row"><div><span>Mercearia Seca</span><strong>9,35</strong></div><div class="bar-track"><span style="width:93.5%"></span></div></div>
+                <div class="bar-row"><div><span>Bebidas</span><strong>8,65</strong></div><div class="bar-track"><span style="width:86.5%"></span></div></div>
+                <div class="bar-row"><div><span>Hortifruti</span><strong>8,45</strong></div><div class="bar-track"><span class="bar-danger" style="width:84.5%"></span></div></div>
+                <div class="bar-row"><div><span>Frios</span><strong>7,20</strong></div><div class="bar-track"><span class="bar-danger" style="width:72%"></span></div></div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-title"><h2>Evolução das notas</h2></div>
+              <div class="spark" aria-label="Evolução de notas">
+                <div class="spark-col"><span style="height:82%"></span><small>03/05</small></div>
+                <div class="spark-col"><span style="height:86%"></span><small>04/05</small></div>
+                <div class="spark-col"><span class="bar-danger" style="height:72%"></span><small>05/05</small></div>
+                <div class="spark-col"><span style="height:93%"></span><small>08/05</small></div>
+                <div class="spark-col"><span style="height:88%"></span><small>10/05</small></div>
+                <div class="spark-col"><span style="height:87%"></span><small>11/05</small></div>
+                <div class="spark-col"><span class="bar-danger" style="height:79%"></span><small>13/05</small></div>
+                <div class="spark-col"><span style="height:91%"></span><small>19/05</small></div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-title"><h2>Top 5 melhores</h2></div>
+              <ol class="compact-list">
+                <li><span>Diego Ramos</span><strong>9,35</strong></li>
+                <li><span>Bruno Almeida</span><strong>8,65</strong></li>
+                <li><span>Ana Souza</span><strong>8,45</strong></li>
+                <li><span>Felipe Torres</span><strong>8,10</strong></li>
+                <li><span>João Pereira</span><strong>8,05</strong></li>
+              </ol>
+            </article>
+
+            <article class="panel">
+              <div class="panel-title"><h2>Top 5 piores</h2></div>
+              <ol class="compact-list">
+                <li class="danger-text"><span>Carla Nunes</span><strong>7,20</strong></li>
+                <li class="danger-text"><span>Lais Barros</span><strong>7,85</strong></li>
+                <li class="danger-text"><span>Felipe Torres</span><strong>8,10</strong></li>
+                <li><span>João Pereira</span><strong>8,05</strong></li>
+                <li><span>Ana Souza</span><strong>8,45</strong></li>
+              </ol>
+            </article>
+
+            <article class="panel">
+              <div class="panel-title"><h2>Média mensal</h2></div>
+              <div class="bar-list">
+                <div class="bar-row"><div><span>Março</span><strong>8,18</strong></div><div class="bar-track"><span class="bar-danger" style="width:81.8%"></span></div></div>
+                <div class="bar-row"><div><span>Abril</span><strong>8,31</strong></div><div class="bar-track"><span class="bar-danger" style="width:83.1%"></span></div></div>
+                <div class="bar-row"><div><span>Maio</span><strong>8,42</strong></div><div class="bar-track"><span class="bar-danger" style="width:84.2%"></span></div></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-page" id="cadastro">
+          <div class="split">
+            <form class="panel form-panel" id="employeeForm">
+              <h2 id="employeeFormTitle">Cadastro de repositor</h2>
+              <input id="employeeId" type="hidden" />
+              <label>Nome do repositor <input id="employeeName" required placeholder="Ex.: Maria Santos" /></label>
+              <label>
+                Setor
+                <select id="employeeSector">
+                  <option>Mercearia Salgada</option><option>Mercearia Doce</option><option>Mercearia Seca</option><option>Hortifruti</option><option>Granjeiro</option><option>Açougue</option><option>Padaria</option><option>Bebidas</option><option>Limpeza</option><option>Perfumaria</option><option>Bazar</option><option>Frios</option><option>Outros</option>
+                </select>
+              </label>
+              <label>Data de admissão <input id="employeeAdmission" required type="date" /></label>
+              <label>Status <select id="employeeStatus"><option>Ativo</option><option>Inativo</option></select></label>
+              <div class="form-actions">
+                <button class="primary" id="employeeSubmit" type="submit">Cadastrar</button>
+                <button id="employeeCancel" type="button" hidden>Cancelar edição</button>
+              </div>
+            </form>
+
+            <article class="panel">
+              <div class="panel-title"><h2>Repositores cadastrados</h2></div>
+              <div class="cards" id="employeeCards"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-page" id="avaliacao">
+          <form class="panel form-panel wide">
+            <div class="score-header">
+              <div>
+                <span class="section-kicker">Projeto Avaliação de Repositores</span>
+                <h2>Checklist diário de desempenho</h2>
+                <p>Acompanhe a execução do repositor no setor, com foco em ruptura, validade, organização, preço e limpeza.</p>
+              </div>
+              <div class="score-box">
+                <small>Nota final</small>
+                <strong class="score" id="score">8,00</strong>
+                <span id="scoreStatus">Abaixo da meta</span>
+              </div>
+            </div>
+            <div class="form-grid">
+              <label>Loja <select id="storeSelect"><option>Antônio de Ozório - Matriz</option><option>Antônio de Ozório - Filial</option></select></label>
+              <label>Repositor <select id="evaluationEmployee"></select></label>
+              <label>Categoria <select id="evaluationCategory"><option>Mercearia Salgada</option><option>Mercearia Doce</option><option>Mercearia Seca</option><option>Hortifruti</option><option>Granjeiro</option><option>Açougue</option><option>Padaria</option><option>Bebidas</option><option>Limpeza</option><option>Perfumaria</option><option>Bazar</option><option>Frios</option><option>Outros</option></select></label>
+              <label>Data <input id="assessmentDate" type="date" value="2026-05-29" /></label>
+              <label>Turno <select id="assessmentShift"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label>
+            </div>
+            <div class="evaluation-note">
+              <strong>Meta do projeto: 8,50 pontos</strong>
+              <span>A nota é calculada pelos apontamentos encontrados no setor, não por nota manual.</span>
+            </div>
+
+            <div class="audit-grid">
+              <article class="audit-card">
+                <div><strong>Ruptura</strong><small>Peso 30%</small></div>
+                <p>Informe quantos produtos estavam sem abastecimento na gôndola.</p>
+                <label>Itens em ruptura <input class="audit-input" data-criterion="ruptura" data-penalty="0.80" type="number" min="0" value="2" /></label>
+                <span>Nota do critério: <b data-score="ruptura">8,40</b></span>
+              </article>
+
+              <article class="audit-card">
+                <div><strong>Validade</strong><small>Peso 25%</small></div>
+                <p>Registre produtos vencidos ou próximos do vencimento.</p>
+                <label>Itens vencidos <input class="audit-input" data-criterion="validade" data-penalty="1.50" type="number" min="0" value="0" /></label>
+                <label>Itens próximos do vencimento <input class="audit-input" data-criterion="validade" data-penalty="0.50" type="number" min="0" value="2" /></label>
+                <span>Nota do critério: <b data-score="validade">9,00</b></span>
+              </article>
+
+              <article class="audit-card">
+                <div><strong>Precificação</strong><small>Peso 15%</small></div>
+                <p>Aponte itens sem etiqueta, preço ilegível ou divergente.</p>
+                <label>Itens sem preço <input class="audit-input" data-criterion="precificacao" data-penalty="0.70" type="number" min="0" value="3" /></label>
+                <label>Preços divergentes <input class="audit-input" data-criterion="precificacao" data-penalty="0.80" type="number" min="0" value="1" /></label>
+                <span>Nota do critério: <b data-score="precificacao">7,10</b></span>
+              </article>
+
+              <article class="audit-card">
+                <div><strong>Organização</strong><small>Peso 20%</small></div>
+                <p>Considere facing, produtos fora de lugar e exposição fora do padrão.</p>
+                <label>Pontos desorganizados <input class="audit-input" data-criterion="organizacao" data-penalty="0.60" type="number" min="0" value="2" /></label>
+                <span>Nota do critério: <b data-score="organizacao">8,80</b></span>
+              </article>
+
+              <article class="audit-card">
+                <div><strong>Limpeza do setor</strong><small>Peso 10%</small></div>
+                <p>Registre sujeira em prateleira, balcão, caixa ou corredor.</p>
+                <label>Pontos de limpeza pendentes <input class="audit-input" data-criterion="limpeza" data-penalty="0.80" type="number" min="0" value="1" /></label>
+                <span>Nota do critério: <b data-score="limpeza">9,20</b></span>
+              </article>
+            </div>
+
+            <div class="item-log">
+              <div class="panel-title"><h2>Itens identificados na avaliação</h2></div>
+              <div class="item-row item-head"><span>Produto / item</span><span>Problema</span><span>Local</span></div>
+              <div class="item-row"><input value="Arroz tipo 1 5kg" /><select><option>Ruptura</option><option>Validade</option><option>Sem preço</option><option>Preço divergente</option></select><input value="Corredor 2" /></div>
+              <div class="item-row"><input value="Leite UHT integral" /><select><option>Sem preço</option><option>Ruptura</option><option>Validade</option><option>Preço divergente</option></select><input value="Ponta de gôndola" /></div>
+              <div class="item-row"><input placeholder="Adicionar item apontado" /><select><option>Ruptura</option><option>Validade</option><option>Sem preço</option><option>Preço divergente</option><option>Organização</option><option>Limpeza</option></select><input placeholder="Local no setor" /></div>
+            </div>
+
+            <label>Observação do líder <textarea rows="3" placeholder="Ex.: orientar reposição dos itens em ruptura, conferir validade antes da abertura e corrigir etiquetas sem preço."></textarea></label>
+            <label class="action-required" id="actionPlan" hidden>Plano de ação obrigatório <textarea rows="3" placeholder="Ex.: listar itens críticos, repor até 10h, revisar etiquetas do corredor e apresentar evidência na próxima avaliação."></textarea></label>
+            <button class="primary" id="saveAssessment" type="button">Salvar observação da loja</button>
+          </form>
+        </section>
+
+        <section class="tab-page" id="metas">
+          <article class="panel">
+            <div class="goal-banner"><strong>Meta mínima: 8,50 pontos</strong><span>Notas abaixo da meta exigem plano de ação.</span></div>
+            <div class="cards">
+              <article class="person-card danger-card"><strong>Carla Nunes</strong><span>Frios</span><b>7,20</b><p>Plano: revisar rotina de validade no início do turno.</p></article>
+              <article class="person-card danger-card"><strong>Lais Barros</strong><span>Perfumaria</span><b>7,85</b><p>Plano: separar tarefa de precificação por corredor.</p></article>
+              <article class="person-card danger-card"><strong>Ana Souza</strong><span>Hortifruti</span><b>8,45</b><p>Plano: reforçar reposição nos horários de pico.</p></article>
+            </div>
+          </article>
+        </section>
+
+        <section class="tab-page" id="relatorios">
+          <div class="report-actions">
+            <button class="primary" type="button">Exportar Excel</button>
+            <button type="button">Exportar PDF</button>
+          </div>
+          <article class="panel">
+            <div class="panel-title"><h2>Resultado das avaliações</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Data</th><th>Repositor</th><th>Setor</th><th>Ruptura</th><th>Org.</th><th>Preço</th><th>Validade</th><th>Limpeza</th><th>Nota</th><th>Plano</th></tr></thead>
+                <tbody id="assessmentRows">
+                  <tr><td>2026-05-19</td><td>Diego Ramos</td><td>Mercearia Seca</td><td>9</td><td>10</td><td>9</td><td>9</td><td>9</td><td>9,35</td><td>-</td></tr>
+                  <tr><td>2026-05-14</td><td>Bruno Almeida</td><td>Bebidas</td><td>8</td><td>9</td><td>7</td><td>8</td><td>9</td><td>8,65</td><td>-</td></tr>
+                  <tr class="danger-row"><td>2026-05-20</td><td>Carla Nunes</td><td>Frios</td><td>7</td><td>7</td><td>7</td><td>8</td><td>7</td><td>7,20</td><td>Checklist de validade</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./src/app.js"></script>
+  </body>
+</html>
